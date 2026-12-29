@@ -1,0 +1,36 @@
+{
+  "name": "fleetline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time dispatch and tracking for a delivery fleet",
+  "author": "Bhaveet Kumar",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:server": "cd server && go test ./...",
+    "preview": "node tools/preview.ts",
+    "server": "cd server && go run . -web ../web/dist",
+    "city": "node tools/make-city.ts",
+    "vectors": "node tools/make-vectors.ts",
+    "bench": "node tools/bench.ts"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
