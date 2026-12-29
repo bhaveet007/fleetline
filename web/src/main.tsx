@@ -11,7 +11,7 @@ import { Desk } from "./ui/Desk.tsx";
 import { SignIn } from "./ui/SignIn.tsx";
 
 function App() {
-  const s = useStore(), code = /^\/track\/([\w-]+)$/.exec(location.pathname)?.[1];
+  const s = useStore(), code = /\/track\/([\w-]+)$/.exec(location.pathname)?.[1];
   useEffect(() => { document.title = s.role === "dispatcher" ? `${s.kpi.late ? `${s.kpi.late} late · ` : ""}Fleetline` : "Fleetline: live dispatch for delivery fleets"; });
   if (s.phase === "boot") return <div className="splash" role="status"><span className="mark-word">Fleetline</span><p>Waking up the city…</p></div>;
   if (s.phase === "elsewhere") return <div className="splash"><span className="mark-word">Fleetline</span><p>The city is open in another tab. Only one tab can run it at a time.</p><button className="primary" onClick={() => claim(true)}>Use it here</button></div>;

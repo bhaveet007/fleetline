@@ -79,7 +79,7 @@ function useTrack(code: string) {
   return [t, gone] as const;
 }
 export function TrackOverlay({ code, close }: { code: string; close: () => void }) {
-  const [t, gone] = useTrack(code), web = store.link.kind === "http", url = `${location.origin}/track/${code}`;
+  const [t, gone] = useTrack(code), web = store.link.kind === "http", url = `${location.origin}${import.meta.env.BASE_URL}track/${code}`;
   return (
     <Dialog title="What the customer sees" close={close} className="phone">
       <header><span>What the customer sees</span><button className="icon" onClick={close} aria-label="Close"><Icon n="close" /></button></header>
@@ -95,6 +95,6 @@ export function TrackPage({ code }: { code: string }) {
   return (
     <div className="customer"><MapView mode="customer" inset={inset} track={t} label="Your delivery on the map" />
       <div className="cust-top"><span className="mark-word">Fleetline</span><span className="grow" /><ThemeButton /></div>
-      <main className="card">{t && !gone ? <TrackCard t={t} /> : gone ? <><h1>{gone}</h1><p>Links stay open for the last 1,200 orders of the city.</p><a className="button" href="/">Go to Fleetline</a></> : <div className="skeleton" />}<Credits /></main></div>
+      <main className="card">{t && !gone ? <TrackCard t={t} /> : gone ? <><h1>{gone}</h1><p>Links stay open for the last 1,200 orders of the city.</p><a className="button" href={import.meta.env.BASE_URL}>Go to Fleetline</a></> : <div className="skeleton" />}<Credits /></main></div>
   );
 }

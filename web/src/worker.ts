@@ -55,6 +55,7 @@ async function boot() {
   secret = saved?.secret ?? hex(16);
   const make = (state: State | null) => new Backend(city, state, { epoch: hex(6), sign: signer(secret), clock: () => performance.now(), engineName: "This browser", warm: 900 });
   try { backend = make(saved?.state ?? null); } catch { backend = make(null); } // an unreadable save starts a fresh city
+  if (!saved) await save(); // the signing secret must be stored before anyone signs in, or an early reload signs them out
   post({ t: "ready" });
   loop(); setInterval(() => backend.report(), 1000); setInterval(() => void save(), SAVE_EVERY);
 }
