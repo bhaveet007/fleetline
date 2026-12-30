@@ -1,5 +1,7 @@
 # Fleetline
 
+**[Open the live demo](https://bhaveet007.github.io/fleetline/)**. It runs in your browser, with sample data and no sign-up.
+
 Live dispatch and tracking for a delivery fleet. A dispatcher watches 220 riders on a city map, drops orders, closes roads, starts rain or cuts the phone signal in a district, and sees the plan change with a written reason for every assignment. An ops lead watches and breaks the platform underneath. A customer orders something and follows it to the door.
 
 The city (Calder Quay), its riders, stores and orders are fictional sample data. The map is drawn from a generated road network; there are no map tiles and no requests to other sites.
